@@ -285,15 +285,17 @@ def histoGauss(ax, array, rangeNSig=5.0):
 
     lo,=np.where(hcenter < rangeLo)
     ok,=np.where(hcenter > rangeLo)
-    hhist[ok[0]] += np.sum(hhist[lo])
+    if lo.size > 0 and ok.size > 0:
+        hhist[ok[0]] += np.sum(hhist[lo])
 
     hi,=np.where(hcenter > rangeHi)
     ok,=np.where(hcenter < rangeHi)
-    hhist[ok[-1]] += np.sum(hhist[hi])
+    if hi.size > 0 and ok.size > 0:
+        hhist[ok[-1]] += np.sum(hhist[hi])
 
     if ax is not None:
-        ax.plot(hcenter[ok],hhist[ok],'b-',linewidth=3)
-        ax.set_xlim(rangeLo,rangeHi)
+        ax.plot(hcenter, hhist, 'b-', linewidth=3)
+        ax.set_xlim(rangeLo, rangeHi)
 
         if coeff[3] == 0:
             xvals=np.linspace(rangeLo,rangeHi,1000)
